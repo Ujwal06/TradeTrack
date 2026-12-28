@@ -4,6 +4,17 @@ TradeTrack is a full-stack web application designed to help individual traders m
 
 The application provides a centralized dashboard for recording intraday and swing trades, monitoring trading performance, and maintaining a structured trading journal.
 
+## Application Screenshots
+
+### 1. Trading Dashboard
+![TradeTrack Dashboard](screenshots/dashboard.png)
+
+### 2. Trade Management
+![Trade Management](screenshots/trade-management.png)
+
+### 3. Trading Journal
+![Trading Journal](screenshots/trading-journal.png)
+
 ## Features
 
 - **User Authentication:** Secure signup and login using JWT authentication and BCrypt password hashing.
@@ -66,7 +77,7 @@ Trade-track/
 
 ```bash
 git clone https://github.com/Ujwal06/TradeTrack.git
-cd Trade-track
+cd TradeTrack
 ```
 
 ### 2. Configure JWT Secret
@@ -81,7 +92,7 @@ From the project root:
 ./mvnw spring-boot:run
 ```
 
-If the Maven wrapper is unavailable, use:
+If the Maven wrapper is unavailable:
 
 ```bash
 mvn spring-boot:run
@@ -115,19 +126,6 @@ Frontend runs at:
 ## Project Purpose
 
 TradeTrack is being developed as a personal project to strengthen full-stack development skills and explore practical financial tracking, application security, REST API development, and responsive UI design.
-
-## Features
-
-## Application Screenshots
-
-### 1. Trading Dashboard
-![TradeTrack Dashboard](screenshots/dashboard.png)
-
-### 2. Trade Management
-![Trade Management](screenshots/trade-management.png)
-
-### 3. Trading Journal
-![Trading Journal](screenshots/trading-journal.png)
 
 ## Future Improvements
 
