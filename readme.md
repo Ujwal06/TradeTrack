@@ -116,6 +116,19 @@ Frontend runs at:
 
 TradeTrack is being developed as a personal project to strengthen full-stack development skills and explore practical financial tracking, application security, REST API development, and responsive UI design.
 
+## Features
+
+## Application Screenshots
+
+### 1. Trading Dashboard
+![TradeTrack Dashboard](screenshots/dashboard.png)
+
+### 2. Trade Management
+![Trade Management](screenshots/trade-management.png)
+
+### 3. Trading Journal
+![Trading Journal](screenshots/trading-journal.png)
+
 ## Future Improvements
 
 - Advanced performance analytics.
