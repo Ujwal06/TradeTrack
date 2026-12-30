@@ -41,6 +41,7 @@ public class SecurityConfig {
 
         // Local development: allow Vite on localhost and private LAN IPs.
         configuration.setAllowedOriginPatterns(List.of(
+                "https://tradetrack-lhhn.onrender.com",
                 "http://localhost:5173",
                 "http://127.0.0.1:5173",
                 "http://192.168.*.*:5173",
