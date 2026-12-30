@@ -8,6 +8,37 @@ import Trades from './pages/Trades'
 import OpenTrade from './pages/OpenTrade'
 import CapitalManagement from './pages/CapitalManagement'
 
+// Check whether a JWT exists and has not expired
+function hasValidToken() {
+    const token = localStorage.getItem('token')
+
+    if (!token) return false
+
+    try {
+        const payload = JSON.parse(
+            atob(
+                token.split('.')[1]
+                    .replace(/-/g, '+')
+                    .replace(/_/g, '/')
+            )
+        )
+
+        return payload.exp && payload.exp * 1000 > Date.now()
+    } catch {
+        return false
+    }
+}
+
+// Protect dashboard routes
+function ProtectedRoute({ children }) {
+    if (!hasValidToken()) {
+        localStorage.removeItem('token')
+        return <Navigate to="/login" replace />
+    }
+
+    return children
+}
+
 function App() {
     return (
         <BrowserRouter>
@@ -18,40 +49,51 @@ function App() {
                 <Route
                     path="/"
                     element={
-                        <DashboardLayout>
-                            <Dashboard />
-                        </DashboardLayout>
+                        <ProtectedRoute>
+                            <DashboardLayout>
+                                <Dashboard />
+                            </DashboardLayout>
+                        </ProtectedRoute>
                     }
                 />
 
                 <Route
                     path="/trades"
                     element={
-                        <DashboardLayout>
-                            <Trades />
-                        </DashboardLayout>
+                        <ProtectedRoute>
+                            <DashboardLayout>
+                                <Trades />
+                            </DashboardLayout>
+                        </ProtectedRoute>
                     }
                 />
 
                 <Route
                     path="/open-trade"
                     element={
-                        <DashboardLayout>
-                            <OpenTrade />
-                        </DashboardLayout>
+                        <ProtectedRoute>
+                            <DashboardLayout>
+                                <OpenTrade />
+                            </DashboardLayout>
+                        </ProtectedRoute>
                     }
                 />
 
                 <Route
                     path="/capital"
                     element={
-                        <DashboardLayout>
-                            <CapitalManagement />
-                        </DashboardLayout>
+                        <ProtectedRoute>
+                            <DashboardLayout>
+                                <CapitalManagement />
+                            </DashboardLayout>
+                        </ProtectedRoute>
                     }
                 />
 
-                <Route path="*" element={<Navigate to="/" replace />} />
+                <Route
+                    path="*"
+                    element={<Navigate to="/login" replace />}
+                />
             </Routes>
         </BrowserRouter>
     )
